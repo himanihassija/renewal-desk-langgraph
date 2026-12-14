@@ -64,10 +64,4 @@ python reset.py             (put the demo deals back to their starting amounts)
 
 `swy audit policy` shows what the policy allowed, held and blocked.
 
-## Things worth knowing
 
-- **The policy reads the discount from the update itself** (`body.fields.Discount_Percent__c`). Swytchcode's checker warns that this field is not a tool input, but the policy does fire at run time. A 50% discount was blocked with exit code 6.
-- **Retries cannot double-discount.** The agent sets the final amount and discount percent rather than adding to them, and it skips deals that already have a discount recorded.
-- **Idempotency is not used with Salesforce.** Swytchcode's `dynamic` idempotency mode sends an `Idempotency-Key` header. Salesforce's standard API rejects it with `400 IDEMPOTENCY_NOT_SUPPORTED`, even for reads, so this demo keeps the mode at `none`.
-- **Emails are drafts.** Customer emails are written to `out/emails` and not sent.
-- **Approval timing.** Swytchcode checks for the manager's decision in the background, so an approved discount can take a couple of minutes to show up in Salesforce. Your computer needs to stay on.
