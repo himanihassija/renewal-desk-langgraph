@@ -47,10 +47,11 @@ swy auth connect salesforce
 
 Set `production_endpoint` in `.swytchcode/integrations/manifest.json` to your org's address, for example `https://your-org.develop.my.salesforce.com`.
 
-4. Add the discount field, check the policy, and add a few fake renewal deals (examples are in `seed/`):
+4. Add the discount field, add six fake renewal deals, and check the policy:
 
 ```bash
 python create_field.py
+python seed.py
 swy policy validate
 ```
 

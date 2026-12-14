@@ -4,3 +4,7 @@ out/
 __pycache__/
 .swytchcode/tooling.json.lock
 help.txt
+.swytchcode/tooling.json
+.swytchcode/integrations/manifest.json
+.swytchcode/integrations/manifest.json.lock
+.swytchcode/integrations/Salesforce/

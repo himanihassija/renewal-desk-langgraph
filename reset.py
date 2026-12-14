@@ -2,16 +2,10 @@
 
 Run:  python reset.py
 """
-import json
-from pathlib import Path
-
 import swy_client as swy
+from seed import DEALS
 
-seed_dir = Path(__file__).parent / "seed"
-original = {}
-for f in sorted(seed_dir.glob("opp*.json")):
-    deal = json.loads(f.read_text(encoding="utf-8"))
-    original[deal["Name"]] = deal["Amount"]
+original = {d["Name"]: d["Amount"] for d in DEALS}
 
 rows = swy.soql("SELECT Id, Name, Amount, Discount_Percent__c FROM Opportunity")
 for row in rows:
