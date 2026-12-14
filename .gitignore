@@ -1,0 +1,6 @@
+.swytchcode/workspace.json
+.env
+out/
+__pycache__/
+.swytchcode/tooling.json.lock
+help.txt

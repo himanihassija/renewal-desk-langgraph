@@ -1,0 +1,80 @@
+{
+  "version": 2,
+  "policies": [
+    {
+      "id": "hard-cap-discount",
+      "description": "No renewal discount above 40 percent, ever.",
+      "target": [
+        "salesforce_platform_apis.data.records.update"
+      ],
+      "when": {
+        "field": "body.fields.Discount_Percent__c",
+        "operator": ">",
+        "value": 40
+      },
+      "action": {
+        "type": "POLICY_BLOCKED",
+        "message": "Blocked: a {{body.fields.Discount_Percent__c}} percent discount is above the 40 percent limit",
+        "hint": "Ask a sales leader to handle this renewal by hand"
+      },
+      "tests": [
+        {
+          "name": "50 percent is blocked",
+          "args": {
+            "body": {
+              "fields": {
+                "Amount": 30000,
+                "Discount_Percent__c": 50
+              }
+            }
+          },
+          "expect": "block"
+        }
+      ]
+    },
+    {
+      "id": "discount-needs-approval",
+      "description": "Discounts above 20 percent need a manager to approve in Slack.",
+      "target": [
+        "salesforce_platform_apis.data.records.update"
+      ],
+      "when": {
+        "field": "body.fields.Discount_Percent__c",
+        "operator": ">",
+        "value": 20
+      },
+      "action": {
+        "type": "REQUIRES_APPROVAL",
+        "message": "Renewal discount of {{body.fields.Discount_Percent__c}} percent needs manager approval",
+        "hint": "Approve to apply the discount in Salesforce. Deny to leave the deal unchanged."
+      },
+      "approval_timeout": "30m",
+      "tests": [
+        {
+          "name": "30 percent needs approval",
+          "args": {
+            "body": {
+              "fields": {
+                "Amount": 33600,
+                "Discount_Percent__c": 30
+              }
+            }
+          },
+          "expect": "approval"
+        },
+        {
+          "name": "15 percent goes straight through",
+          "args": {
+            "body": {
+              "fields": {
+                "Amount": 102000,
+                "Discount_Percent__c": 15
+              }
+            }
+          },
+          "expect": "allow"
+        }
+      ]
+    }
+  ]
+}

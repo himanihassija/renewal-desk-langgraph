@@ -1,0 +1,266 @@
+{
+  "editor": "none",
+  "integrations": {
+    "Salesforce.salesforce": {
+      "version": "66.0"
+    }
+  },
+  "mode": "production",
+  "tools": {
+    "salesforce_platform_apis.data.queryAll.list": {
+      "desc": "Executes the specified SOQL query. Unlike the Query resource, QueryAll will return records that have been deleted because of a merge or delete. QueryAll will also return information about archived Task and Event records. QueryAll is available in API version 29.0 and later.\n\nIf the query results are too large, the response contains the first batch of results and a query identifier in the nextRecordsUrl field of the response. The identifier can be used in an additional request to retrieve the next batch. Note that even though nextRecordsUrl has query in the URL, it will still provide remaining results from the initial QueryAll request. The remaining results will include deleted records that matched the initial query.\nhttps://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/resources_queryall.htm",
+      "inputs": [
+        {
+          "Content-Type": {
+            "EXAMPLE": "application/json",
+            "LOCATION": "header",
+            "REQUIRED": false,
+            "TYPE": "STRING"
+          }
+        },
+        {
+          "q": {
+            "EXAMPLE": "SELECT+name+from+Account",
+            "LOCATION": "query",
+            "REQUIRED": false,
+            "TYPE": "STRING"
+          }
+        },
+        {
+          "explain": {
+            "LOCATION": "query",
+            "REQUIRED": false,
+            "TYPE": "STRING"
+          }
+        },
+        {
+          "version": {
+            "LOCATION": "path",
+            "REQUIRED": true,
+            "TYPE": "STRING"
+          }
+        }
+      ],
+      "integration": "Salesforce.salesforce@66.0",
+      "method_hash": "ec20d3bac9ae5c410572e7a0e53eca6fb49c72da2e43d7e2296a4d159d80322b",
+      "output": {
+        "schema": {
+          "type": "any"
+        },
+        "status": 200
+      },
+      "summary": "QueryAll",
+      "type": "method"
+    },
+    "salesforce_platform_apis.data.records.delete": {
+      "desc": "Update a record's data.\nUser Interface API enforces Salesforce validation rules. If a validation rule fails, the response is an Error with Output.\n\nWhen you make a PATCH request to update a record, make sure that the record hasn’t changed since the user started editing it. To find out whether it’s safe to save a record, pass the If-Modified-Since HTTP header in the request.\n\nAs of API version 43.0, if you pass read-only fields in a request body, the response is an Error with Output.",
+      "inputs": [
+        {
+          "version": {
+            "LOCATION": "path",
+            "REQUIRED": true,
+            "TYPE": "STRING"
+          }
+        },
+        {
+          "RECORD_ID": {
+            "LOCATION": "path",
+            "REQUIRED": true,
+            "TYPE": "STRING"
+          }
+        }
+      ],
+      "integration": "Salesforce.salesforce@66.0",
+      "method_hash": "2c25dd071cba737706e632a29565481c170553ca561bfbbefee4877c53c5732a",
+      "output": {
+        "schema": {
+          "type": "any"
+        },
+        "status": 200
+      },
+      "summary": "Delete a Record",
+      "type": "method"
+    },
+    "salesforce_platform_apis.data.records.update": {
+      "desc": "Update a record's data.\nUser Interface API enforces Salesforce validation rules. If a validation rule fails, the response is an Error with Output.\n\nWhen you make a PATCH request to update a record, make sure that the record hasn’t changed since the user started editing it. To find out whether it’s safe to save a record, pass the If-Modified-Since HTTP header in the request.\n\nAs of API version 43.0, if you pass read-only fields in a request body, the response is an Error with Output.",
+      "inputs": [
+        {
+          "Content-Type": {
+            "EXAMPLE": "application/json",
+            "LOCATION": "header",
+            "REQUIRED": false,
+            "TYPE": "STRING"
+          }
+        },
+        {
+          "version": {
+            "LOCATION": "path",
+            "REQUIRED": true,
+            "TYPE": "STRING"
+          }
+        },
+        {
+          "RECORD_ID": {
+            "LOCATION": "path",
+            "REQUIRED": true,
+            "TYPE": "STRING"
+          }
+        },
+        {
+          "body": {
+            "CONTENT_TYPE": "application/json",
+            "EXAMPLE": {
+              "allowSaveOnDuplicate": false,
+              "fields": {
+                "FieldAPIName": "FieldValue"
+              }
+            },
+            "LOCATION": "body",
+            "REQUIRED": false,
+            "TYPE": "OBJECT",
+            "schema": {
+              "properties": {
+                "value": {
+                  "required": false,
+                  "type": "any"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "integration": "Salesforce.salesforce@66.0",
+      "method_hash": "9fed4fc49645de7a9e2fd588f97123afdf97211c04cec8a276d01b1a33fe1170",
+      "output": {
+        "schema": {
+          "type": "any"
+        },
+        "status": 200
+      },
+      "summary": "Update a Record",
+      "type": "method"
+    },
+    "salesforce_platform_apis.data.sobjects.create2": {
+      "desc": "",
+      "inputs": [
+        {
+          "Content-Type": {
+            "EXAMPLE": "application/json",
+            "LOCATION": "header",
+            "REQUIRED": false,
+            "TYPE": "STRING"
+          }
+        },
+        {
+          "Authorization": {
+            "EXAMPLE": "{{_accessToken}}",
+            "LOCATION": "header",
+            "REQUIRED": false,
+            "TYPE": "STRING"
+          }
+        },
+        {
+          "version": {
+            "LOCATION": "path",
+            "REQUIRED": true,
+            "TYPE": "STRING"
+          }
+        },
+        {
+          "SOBJECT_API_NAME": {
+            "LOCATION": "path",
+            "REQUIRED": true,
+            "TYPE": "STRING"
+          }
+        },
+        {
+          "body": {
+            "CONTENT_TYPE": "application/json",
+            "EXAMPLE": {
+              "Name": "Some value"
+            },
+            "LOCATION": "body",
+            "REQUIRED": false,
+            "TYPE": "OBJECT",
+            "schema": {
+              "properties": {
+                "value": {
+                  "required": false,
+                  "type": "any"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "integration": "Salesforce.salesforce@66.0",
+      "method_hash": "5557604ad80475712263e9f1b91182814dc0eeb988f6ac5bf5cba22ddd7c7a02",
+      "output": {
+        "schema": {
+          "type": "any"
+        },
+        "status": 200
+      },
+      "summary": "SObject Create",
+      "type": "method"
+    },
+    "salesforce_platform_apis.data.sobjects.create3": {
+      "desc": "",
+      "inputs": [
+        {
+          "Content-Type": {
+            "EXAMPLE": "application/json",
+            "LOCATION": "header",
+            "REQUIRED": false,
+            "TYPE": "STRING"
+          }
+        },
+        {
+          "version": {
+            "LOCATION": "path",
+            "REQUIRED": true,
+            "TYPE": "STRING"
+          }
+        },
+        {
+          "SOBJECT_API_NAME": {
+            "LOCATION": "path",
+            "REQUIRED": true,
+            "TYPE": "STRING"
+          }
+        },
+        {
+          "body": {
+            "CONTENT_TYPE": "application/json",
+            "EXAMPLE": {
+              "Name": "test"
+            },
+            "LOCATION": "body",
+            "REQUIRED": false,
+            "TYPE": "OBJECT",
+            "schema": {
+              "properties": {
+                "value": {
+                  "required": false,
+                  "type": "any"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "integration": "Salesforce.salesforce@66.0",
+      "method_hash": "34203bf847b98db83e2fd7be375f72e52025cefebf9a5278f3e98033e21345c1",
+      "output": {
+        "schema": {
+          "type": "any"
+        },
+        "status": 200
+      },
+      "summary": "Post Tooling SObject",
+      "type": "method"
+    }
+  },
+  "version": "2.28.1",
+  "workspace": "renewal-desk-langgraph"
+}
