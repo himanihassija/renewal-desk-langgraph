@@ -66,12 +66,6 @@ python reset.py             # put the demo deals back to their starting amounts
 
 Approve the held deals in your Slack channel. An approved discount is applied by Swytchcode's background check, so it can take a couple of minutes to show up in Salesforce. Leave the window open. `swy audit policy` shows what was allowed, held and blocked.
 
-## Notes
-
-- **Retries cannot double-discount.** The agent sets the final amount and discount percent instead of adding to them, and skips deals that already have a discount.
-- **Idempotency is not used with Salesforce.** Swytchcode's `dynamic` idempotency mode sends an `Idempotency-Key` header, which Salesforce's standard API rejects with `400 IDEMPOTENCY_NOT_SUPPORTED`. This demo keeps the mode at `none`.
-- **Emails are drafts.** Customer emails are written to `out/emails` and are not sent.
-
 ## Canonical IDs Used
 
 | Provider | Canonical ID |
